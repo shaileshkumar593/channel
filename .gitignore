@@ -1,0 +1,74 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.out
+
+# Output of the go build command
+/build/
+*.o
+*.a
+
+# Cache files and logs
+/tmp/
+*.log
+*.log.*
+
+# Dependency directories and files
+vendor/
+
+# Test binaries and coverage data
+*.test
+*.coverprofile
+*.cov
+*.lcov
+coverage.out
+
+# Environment files and sensitive data
+.env
+.env.*
+config.yaml
+config.local.yaml
+
+# Editor and IDE files
+.idea/
+.vscode/
+*.swp
+*~
+
+# Docker-specific files
+docker-compose.override.yml
+Dockerfile.local
+*.dockerfile
+dev.Dockerfile
+*docker-compose.*
+*Docker-compose.*
+
+# Go module files that are generated or cached
+
+# Kubernetes and Helm files
+.kube/
+.kubectl/
+
+# Temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.old
+*.orig
+*.save
+.air.toml
+# GoLand & JetBrains specific folders
+# Uncomment the following if using Goland's workspace indexing for large projects
+# .idea/workspace.xml
+
+# Git specific
+.git/
+.env.test
+# Binary outputs
+/bin/
+cmd/**/main
+working.sh

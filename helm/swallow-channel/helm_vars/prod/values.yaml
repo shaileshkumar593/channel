@@ -1,0 +1,73 @@
+serviceAccount:
+  # Specifies whether a service account should be created
+  create: false
+  # Annotations to add to the service account
+  annotations: {}
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name: "swallow-channel-prod-sa"
+env_vars:
+  GO_ENV: prod
+  GIN_MODE: release
+  USE_GCP_SECRETS: true
+  SERVER_PORT: "8080"
+  #trip related configuration
+  TRIP_MAX_UPLOAD_RATE: 20
+  TRIP_CONTRACT_ID: "200952"
+  TRIP_VENDOR_ID: "2049720"
+
+  TRIP_PRODUCT_SYNC_URL_PROD: "https://ttdentry.fat.ctripqa.com/ttd-connect-productentryapi/octo/syncProduct.do"
+  TRIP_PACKAGE_SYNC_URL_PROD: "https://ttdentry.fat.ctripqa.com/ttd-connect-productentryapi/octo/syncPackage.do"
+  TRIP_IMAGE_SYNC_URL_PROD: "https://ttdentry.fat.ctripqa.com/ttd-connect-productentryapi/octo/uploadImage.do"
+
+  TRIP_PRICE_NOTIFY_URL_PROD: "https://ttdentry.ctrip.com/ttd-connect-productentryapi/api/product/price.do"
+  TRIP_INVENTORY_NOTIFY_URL_PROD: "https://ttdentry.ctrip.com/ttd-connect-productentryapi/api/product/stock.do"
+  TRIP_ORDER_NOTIFY_URL_PROD: "https://ttdentry.ctrip.com/ttd-connect-orderentryapi/supplier/order/notice.do"
+
+  GLOBALTIX_ORDER_NOTIFY_URL_PROD: "https://uat-api.globaltix.com/api/supplier/webhook/Yanolja/bookingUpdate"
+
+  EVERLAND_ORDER_NOTIFY_URL: ""
+
+  # MongoDB Configuration
+  # MONGODB_URI: stored_in_secrets
+  MONGODB_DATABASE_PROD: "swallow-prod"
+  COLLECTION_PRODUCT_IMAGES: "product_images"
+  COLLECTION_IMAGE_SYNC: "trip_image_url_for_sync"
+  COLLECTION_PRODUCT: "product_content"
+  COLLECTION_PACKAGE: "package_content"
+
+  # Google Cloud Platform Configuration
+  GCP_PROJECT_ID: "swallow-424613"
+
+  #bucket
+  GCS_BUCKET_PROD: "swallow-dev-image-pipeline"
+
+  #Swallow
+  SWALLOW_URL_PROD: "http://swallow-supplier.swallow-supplier.svc.cluster.local:7001"
+
+ingress:
+  enabled: true
+  className: "gce"
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+    kubernetes.io/ingress.global-static-ip-name: swallow-channel-prod-public
+    networking.gke.io/managed-certificates: swallow-channel
+    # kubernetes.io/tls-acme: "true"
+  hosts:
+    - host: channel.swallow.goglobal.travel
+      paths:
+        - path: /*
+          pathType: ImplementationSpecific
+  tls: []
+  #  - secretName: chart-example-tls
+  #    hosts:
+  #      - chart-example.local
+
+managedCertificate:
+  domain: channel.swallow.goglobal.travel
+
+backendconfig:
+    healthCheck:
+      type: HTTP
+      port: 8080
+      requestPath: /health-check

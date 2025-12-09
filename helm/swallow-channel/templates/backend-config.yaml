@@ -1,0 +1,14 @@
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: {{ include "swallow-channel.fullname" . }}
+  labels:
+    {{- include "swallow-channel.labels" . | nindent 4 }}
+spec:
+  timeoutSec: 300
+  {{- if .Values.backendconfig.healthCheck }}
+  healthCheck:
+    type: {{ .Values.backendconfig.healthCheck.type }}
+    port: {{ .Values.backendconfig.healthCheck.port }}
+    requestPath: {{ .Values.backendconfig.healthCheck.requestPath }}
+  {{- end }}

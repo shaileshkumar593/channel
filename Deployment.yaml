@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-go-app    # Change name when being deployed
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: my-go-app   # Change name when being deployed
+  template:
+    metadata:
+      labels:
+        app: my-go-app    # Change name when being deployed
+    spec:
+      containers:
+        - name: my-go-app      # Change name when being deployed
+          image: my-go-app-image:latest
+          env:
+            # Environment flag to determine the environment
+            - name: GO_ENV
+              value: "test"    # Change to "prod" for production environment
+            # Production environment variables
+            - name: ACCOUNT_ID_PROD
+              value: "586d6c03b56823f4"
+            - name: SIGN_KEY_PROD
+              value: "dcb9a134475bdd461af3eabbe9ccdc72"
+            - name: AES_KEY_PROD
+              value: "0cab35b8396f329f"
+            - name: AES_IV_PROD
+              value: "abf41a3722f9025b"
+            - name: PRICE_NOTIFY_URL_PROD
+              value: "https://ttdentry.ctrip.com/ttd-connect-productentryapi/api/product/price.do"
+            - name: INVENTORY_NOTIFY_URL_PROD
+              value: "https://ttdentry.ctrip.com/ttd-connect-productentryapi/api/product/stock.do"
+            - name: MAX_UPLOAD_RATE_PROD
+              value: "20"
+            # Test environment variables
+            - name: ACCOUNT_ID_TEST
+              value: "9e972d74f6f9d440"
+            - name: SIGN_KEY_TEST
+              value: "2533f3f1e0d3acefc763e16857132552"
+            - name: AES_KEY_TEST
+              value: "dc3175fd1e58e420"
+            - name: AES_IV_TEST
+              value: "34348b7a4eb0bc3f"
+            - name: PRICE_NOTIFY_URL_TEST
+              value: "https://ttdopen.ctrip.com/api/product/price.do"
+            - name: INVENTORY_NOTIFY_URL_TEST
+              value: "https://ttdopen.ctrip.com/api/product/stock.do"
+            - name: MAX_UPLOAD_RATE_TEST
+              value: "20"
+          # Command to load correct environment variables and start the application
+          command: [ "sh", "-c", "if [ \"$GO_ENV\" = \"test\" ]; then \
+          export ACCOUNT_ID=$ACCOUNT_ID_TEST SIGN_KEY=$SIGN_KEY_TEST AES_KEY=$AES_KEY_TEST AES_IV=$AES_IV_TEST \
+          PRICE_NOTIFY_URL=$PRICE_NOTIFY_URL_TEST INVENTORY_NOTIFY_URL=$INVENTORY_NOTIFY_URL_TEST MAX_UPLOAD_RATE=$MAX_UPLOAD_RATE_TEST; \
+          else \
+          export ACCOUNT_ID=$ACCOUNT_ID_PROD SIGN_KEY=$SIGN_KEY_PROD AES_KEY=$AES_KEY_PROD AES_IV=$AES_IV_PROD \
+          PRICE_NOTIFY_URL=$PRICE_NOTIFY_URL_PROD INVENTORY_NOTIFY_URL=$INVENTORY_NOTIFY_URL_PROD MAX_UPLOAD_RATE=$MAX_UPLOAD_RATE_PROD; \
+          fi && ./main" ]
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "250m"
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
